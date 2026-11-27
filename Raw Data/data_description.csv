@@ -1,0 +1,33 @@
+﻿Field_Name,Data_Type,Description,Unit_or_Format,Null_or_Notes,Origin
+id,String,Unique CoinGecko-style identifier for the cryptocurrency.,Text identifier,Not null in supplied snapshot,Raw dataset
+symbol,String,Ticker symbol or trading symbol for the cryptocurrency.,Text,Not null in supplied snapshot,Raw dataset
+name,String,Display name of the cryptocurrency.,Text,Not null in supplied snapshot,Raw dataset
+image,URL,URL of the cryptocurrency logo or icon image.,HTTP(S) URL,Not null in supplied snapshot,Raw dataset
+current_price,Decimal,Latest reported price for the cryptocurrency at the record's update time.,"Quote currency; likely USD, but source request currency is not included",Not null in supplied snapshot,Raw dataset
+market_cap,Decimal,Market capitalization of the cryptocurrency.,"Quote currency; likely USD, verify upstream vs_currency",Not null in supplied snapshot,Raw dataset
+market_cap_rank,Integer,Market-capitalization rank in the supplied market snapshot.,Rank (1 = highest),Not null in supplied snapshot,Raw dataset
+fully_diluted_valuation,Decimal,Fully diluted valuation (FDV) reported for the cryptocurrency.,"Quote currency; likely USD, verify upstream vs_currency",Not null in supplied snapshot,Raw dataset
+total_volume,Decimal,Trading volume reported for the latest 24-hour period.,"Quote currency; likely USD, verify upstream vs_currency",Not null in supplied snapshot,Raw dataset
+high_24h,Decimal,Highest reported price during the latest 24-hour period.,Quote currency per token,Not null in supplied snapshot,Raw dataset
+low_24h,Decimal,Lowest reported price during the latest 24-hour period.,Quote currency per token,Not null in supplied snapshot,Raw dataset
+price_change_24h,Decimal,Absolute price movement over the latest 24-hour period.,Quote currency per token,One record is blank,Raw dataset
+price_change_percentage_24h,Decimal,Percentage price movement over the latest 24-hour period.,Percent value (e.g. 1.25 means 1.25%),One record is blank,Raw dataset
+market_cap_change_24h,Decimal,Absolute change in market capitalization over the latest 24-hour period.,Quote currency,One record is blank,Raw dataset
+market_cap_change_percentage_24h,Decimal,Percentage change in market capitalization over the latest 24-hour period.,Percent value,One record is blank,Raw dataset
+circulating_supply,Decimal,Estimated number of tokens currently circulating in the market.,Token units,Not null in supplied snapshot,Raw dataset
+total_supply,Decimal,"Total number of tokens created, excluding tokens that have been verifiably burned.",Token units,Not null in supplied snapshot,Raw dataset
+max_supply,Decimal,"Maximum number of tokens that can exist, when a maximum is defined.",Token units,48 records are blank; blank may mean no fixed maximum or unavailable,Raw dataset
+ath,Decimal,All-time-high price recorded for the cryptocurrency.,Quote currency per token,Not null in supplied snapshot,Raw dataset
+ath_change_percentage,Decimal,Percentage difference between current price and the all-time-high price.,Percent value,Not null in supplied snapshot,Raw dataset
+ath_date,DateTime,Timestamp when the all-time-high price was recorded.,ISO 8601 UTC timestamp,Not null in supplied snapshot,Raw dataset
+atl,Decimal,All-time-low price recorded for the cryptocurrency.,Quote currency per token,Not null in supplied snapshot,Raw dataset
+atl_change_percentage,Decimal,Percentage difference between current price and the all-time-low price.,Percent value,Not null in supplied snapshot,Raw dataset
+atl_date,DateTime,Timestamp when the all-time-low price was recorded.,ISO 8601 UTC timestamp,Not null in supplied snapshot,Raw dataset
+roi,JSON/Object,"Return-on-investment object containing fields such as times, currency, and percentage when supplied.",Nested JSON object,90 records are blank; populated values remain JSON text in the CSV,Raw dataset
+last_updated,DateTime,Timestamp when the market record was last updated by the source.,ISO 8601 UTC timestamp,Not null in supplied snapshot,Raw dataset
+price_change_percentage_24h_in_currency,Decimal,24-hour percentage price change expressed in the selected quote currency.,Percent value,One record is blank,Raw dataset
+price_change_percentage_7d_in_currency,Decimal,Seven-day percentage price change expressed in the selected quote currency.,Percent value,Not null in supplied snapshot,Raw dataset
+RISK,Text / model field,Risk label displayed in the Power BI Risk Table and Dashboard (observed labels include LOW RISK and HIGH RISK). The calculation rule is not established from the supplied report metadata.,Category label,Created or supplied within the Power BI model; not in the raw CSV,Power BI model only
+RANGE,Numeric / model field,"Numeric field used by the Risk Table KPI cards, which display minimum, average, and maximum aggregations. The underlying formula is not established from the supplied report metadata.",Numeric value,Created or supplied within the Power BI model; not in the raw CSV,Power BI model only
+TOTAL _AMOUNT,Measure,Measure referenced by the card on the Sum of Current Price page. Its DAX definition was not recoverable from the visible report metadata.,Calculated measure,Power BI model measure; not a raw CSV column,Power BI model only
+QUANTITY_INPUT[Value],Numeric parameter,What-if/input parameter field used by the slicer on the Sum of Current Price page.,Numeric selection,Power BI parameter table; not in the raw CSV,Power BI model only
